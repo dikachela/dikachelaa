@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de michelada Dika Chela</title>
+<meta name="description" content="Dika Chela: el kit de michelada 5 en 1 con todo lo necesario en una sola caja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chamoy:#d1121f; --limon:#ffd23f; --crema:#fff4c2; --vino:#4d0a10;
+  --serif:'Fraunces',Georgia,serif; --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--crema);color:var(--vino);font-family:var(--sans);font-size:17px;line-height:1.5;padding-bottom:0}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.05;letter-spacing:.01em;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:0;background:var(--limon);padding:8px 14px;z-index:100;font-weight:600}
+.skip:focus{left:8px;top:8px}
+
+/* Barra superior */
+.barra-top{background:var(--vino);color:var(--limon);text-align:center;font-size:14px;font-weight:600;padding:8px 16px}
+.barra-top a{color:var(--crema);margin-left:10px}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:40;background:var(--chamoy);border-bottom:3px solid var(--vino)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:66px}
+.marca{font-family:var(--serif);font-weight:900;font-size:28px;color:var(--limon);text-decoration:none;text-transform:uppercase;letter-spacing:.02em}
+nav.menu{display:flex;gap:22px;flex:1}
+nav.menu a{color:var(--crema);text-decoration:none;font-weight:600;font-size:16px}
+nav.menu a:hover{color:var(--limon)}
+.btn-carrito{display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--limon);color:var(--chamoy);border:2px solid var(--vino);border-radius:40px;box-shadow:3px 3px 0 var(--vino);font-family:var(--serif);font-weight:900;font-size:16px}
+.btn-carrito:active{transform:translate(3px,3px);box-shadow:none}
+.cuenta{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;background:var(--chamoy);color:var(--limon);border-radius:99px;font-size:14px}
+
+/* Breadcrumb */
+.crumb{padding:18px 0 6px;font-size:14px;font-weight:600}
+.crumb a{text-decoration:none;color:var(--chamoy)}
+.crumb span{opacity:.5;margin:0 6px}
+
+/* Botones */
+.btn{display:inline-block;padding:14px 30px;background:var(--limon);color:var(--chamoy);border:2px solid var(--vino);border-radius:40px;box-shadow:5px 5px 0 var(--vino);font-family:var(--serif);font-weight:900;font-size:19px;text-decoration:none;text-transform:uppercase;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(5px,5px);box-shadow:0 0 0 var(--vino)}
+.btn.rojo{background:var(--chamoy);color:var(--limon)}
+.btn.block{display:block;width:100%;text-align:center}
+.btn.chico{padding:9px 20px;font-size:15px;box-shadow:3px 3px 0 var(--vino)}
+.btn.chico:hover{transform:translate(3px,3px)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+
+/* Producto */
+.producto{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start;padding:14px 0 54px}
+.galeria{position:sticky;top:90px}
+.visor{position:relative;background:#fff;border:3px solid var(--vino);border-radius:28px;box-shadow:8px 8px 0 var(--vino);padding:14px}
+.visor img{width:100%;height:560px;object-fit:contain;border-radius:18px}
+.contador{position:absolute;top:18px;left:18px;padding:3px 14px;background:var(--limon);border:2px solid var(--vino);border-radius:40px;font-weight:600;font-size:14px}
+.flecha{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:2px solid var(--vino);border-radius:50%;background:var(--limon);color:var(--chamoy);font-family:var(--serif);font-weight:900;font-size:22px;line-height:1;box-shadow:3px 3px 0 var(--vino)}
+.flecha.izq{left:-14px}.flecha.der{right:-14px}
+.flecha:active{transform:translateY(-50%) translate(3px,3px);box-shadow:none}
+.miniaturas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.miniaturas button{padding:4px;background:#fff;border:2px solid var(--vino);border-radius:14px;opacity:.6}
+.miniaturas button.on{opacity:1;border-color:var(--chamoy);box-shadow:0 0 0 3px var(--limon)}
+.miniaturas img{height:72px;width:100%;object-fit:cover;border-radius:10px}
+
+.info .marca-p{display:inline-block;padding:3px 14px;background:var(--limon);border:2px solid var(--vino);border-radius:40px;font-weight:600;font-size:14px}
+.info h1{font-size:clamp(32px,4.2vw,50px);color:var(--chamoy);margin:14px 0 10px}
+.info .corta{margin:0 0 18px;font-weight:500;font-size:18px}
+.precio-fila{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.precio{font-family:var(--serif);font-weight:900;font-size:52px;color:var(--chamoy);line-height:1}
+.antes{font-size:22px;text-decoration:line-through;opacity:.6;font-weight:600}
+.badge{padding:4px 14px;background:var(--chamoy);color:var(--limon);border-radius:40px;font-family:var(--serif);font-weight:900;font-size:16px}
+.fiscal{margin:8px 0 0;font-size:14px;font-weight:600;opacity:.8}
+.msi{margin:10px 0 0;font-weight:600;color:var(--chamoy)}
+.stock{margin:6px 0 20px;font-weight:600;font-size:15px}
+.stock::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#1f9d4c;border:2px solid var(--vino)}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.pack{padding:10px 6px;background:var(--limon);border:2px solid var(--vino);border-radius:16px;text-align:center;color:var(--vino);font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.pack b{display:block;font-family:var(--serif);font-weight:900;font-size:20px;color:var(--chamoy)}
+.pack.on{background:var(--crema);border-color:var(--chamoy);box-shadow:0 0 0 3px var(--limon)}
+.compra-fila{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--vino);border-radius:40px;background:var(--limon);overflow:hidden}
+.qty button{width:44px;height:48px;border:0;background:transparent;font-family:var(--serif);font-weight:900;font-size:24px;color:var(--chamoy)}
+.qty button:hover{background:var(--crema)}
+.qty span{min-width:40px;text-align:center;font-family:var(--serif);font-weight:900;font-size:22px}
+.beneficios{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.beneficios li{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;background:var(--limon);border:2px solid var(--vino);border-radius:20px;box-shadow:4px 4px 0 var(--vino);font-size:16px;font-weight:500;line-height:1.35}
+.beneficios .ic{flex:none;display:grid;place-items:center;width:34px;height:40px;background:var(--chamoy);color:var(--limon);font-family:var(--serif);font-weight:900;font-size:16px;border-radius:999px 999px 8px 8px;padding-top:5px}
+.beneficios b{font-family:var(--serif);color:var(--chamoy)}
+.nota-p{margin:16px 0 0;font-size:14px;font-weight:600;opacity:.8}
+
+/* Secciones de contenido */
+.seccion{padding:46px 0;border-top:3px solid var(--vino)}
+.seccion h2{font-size:clamp(28px,4vw,42px);color:var(--chamoy);margin-bottom:8px}
+.seccion .lead{margin:0 0 26px;max-width:760px;font-weight:500;font-size:18px}
+.tarjeta{background:var(--limon);border:2px solid var(--vino);border-radius:24px;box-shadow:5px 5px 0 var(--vino);padding:20px 24px}
+.tarjeta h3{font-size:21px;color:var(--chamoy);margin-bottom:6px}
+.tarjeta p{margin:0;font-weight:500;font-size:16px;line-height:1.4}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.incluye{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center}
+.incluye figure{margin:0;background:#fff;border:3px solid var(--vino);border-radius:24px;box-shadow:6px 6px 0 var(--vino);padding:12px}
+.incluye figure img{border-radius:14px;width:100%}
+.lista-sobres{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lista-sobres li{display:flex;justify-content:space-between;gap:12px;padding:11px 20px;background:var(--limon);border:2px solid var(--vino);border-radius:40px;box-shadow:3px 3px 0 var(--vino);font-weight:600}
+.lista-sobres b{font-family:var(--serif);font-weight:900;color:var(--chamoy)}
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pasos li{background:var(--limon);border:2px solid var(--vino);border-radius:24px;box-shadow:5px 5px 0 var(--vino);padding:20px 22px}
+.pasos .n{display:grid;place-items:center;width:42px;height:52px;margin-bottom:10px;background:var(--chamoy);color:var(--limon);font-family:var(--serif);font-weight:900;font-size:20px;border-radius:999px 999px 10px 10px;padding-top:7px}
+.pasos h3{font-size:19px;color:var(--chamoy);margin-bottom:4px}
+.pasos p{margin:0;font-size:15px;font-weight:500;line-height:1.4}
+.qr-caja{display:flex;align-items:center;gap:30px;max-width:760px;margin:36px auto 0;padding:22px 30px;background:#fff;border:3px solid var(--chamoy);border-radius:24px;box-shadow:7px 7px 0 var(--vino),0 0 0 5px var(--limon)}
+.qr-caja img{flex:none;width:150px;height:150px;border:3px solid var(--vino);border-radius:16px;padding:6px}
+.qr-caja h3{font-size:28px;color:var(--chamoy);margin-bottom:6px}
+.qr-caja p{margin:0;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.stat{text-align:center}
+.stat .n{font-family:var(--serif);font-weight:900;font-size:50px;color:var(--chamoy);line-height:1}
+.stat p{margin:8px 0 0;font-size:15px}
+.stat .barra{height:12px;margin-top:10px;background:var(--crema);border:2px solid var(--vino);border-radius:99px;overflow:hidden}
+.stat .barra i{display:block;height:100%;background:var(--chamoy)}
+.etiqueta img{width:100%;border:3px solid var(--vino);border-radius:18px;box-shadow:6px 6px 0 var(--vino);background:#fff}
+
+/* Relacionados */
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rel .tarjeta{display:flex;flex-direction:column;gap:8px;position:relative}
+.rel .foto{background:#fff;border:2px solid var(--vino);border-radius:16px;padding:8px;margin-bottom:6px}
+.rel .foto img{height:170px;width:100%;object-fit:contain}
+.rel .p{font-family:var(--serif);font-weight:900;font-size:26px;color:var(--chamoy)}
+.rel .p small{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--vino)}
+.rel .agot{position:absolute;top:14px;right:14px;padding:2px 12px;background:var(--vino);color:var(--limon);border-radius:40px;font-size:13px;font-weight:600}
+.rel .tarjeta.sin{opacity:.75}
+.mas{margin-top:22px}
+.mas a{font-weight:600;color:var(--chamoy)}
+
+/* FAQ */
+.faq{max-width:860px;display:grid;gap:14px}
+.faq details{background:var(--limon);border:2px solid var(--vino);border-radius:22px;box-shadow:4px 4px 0 var(--vino);padding:14px 22px}
+.faq summary{font-family:var(--serif);font-weight:900;font-size:19px;color:var(--chamoy);cursor:pointer}
+.faq details p{margin:8px 0 0;font-weight:500;font-size:16px}
+
+/* Suscripción */
+.suscribe{background:var(--chamoy);color:var(--limon);padding:54px 0;border-top:3px solid var(--vino)}
+.suscribe .wrap{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.suscribe h2{font-size:clamp(30px,4.5vw,48px);text-transform:uppercase}
+.suscribe p{margin:10px 0 0;color:var(--crema);font-weight:500}
+.sus-form{display:flex;gap:10px}
+.sus-form input{flex:1}
+.sus-msg{min-height:22px;margin:8px 4px 0;font-size:14px;font-weight:600;color:var(--crema)}
+
+/* Footer */
+footer{background:var(--vino);color:var(--crema);padding:40px 0 28px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:34px}
+footer h3{color:var(--limon);font-size:20px;margin-bottom:10px;text-transform:uppercase}
+footer p{margin:6px 0}
+footer a{text-decoration:none}
+footer a:hover{color:var(--limon)}
+footer .copy{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,244,194,.25);font-size:13px;text-align:center;opacity:.8}
+
+/* Barra fija */
+.fija{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--crema);border-top:3px solid var(--vino);box-shadow:0 -4px 0 var(--limon);transform:translateY(110%);transition:transform .25s}
+.fija.on{transform:none}
+.fija .wrap{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px}
+.fija img{width:44px;height:56px;object-fit:contain;background:#fff;border:2px solid var(--vino);border-radius:10px}
+.fija .n{flex:1;font-family:var(--serif);font-weight:900;color:var(--chamoy);font-size:18px;line-height:1.1}
+.fija .pr{font-family:var(--serif);font-weight:900;font-size:24px;color:var(--chamoy)}
+
+/* Drawer carrito */
+.velo{position:fixed;inset:0;background:rgba(77,10,16,.6);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.velo.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--crema);border-left:3px solid var(--vino);z-index:70;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s}
+.drawer.on{transform:none}
+.drawer>header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:var(--chamoy);color:var(--limon);border-bottom:3px solid var(--vino)}
+.drawer>header h2{font-size:26px;text-transform:uppercase}
+.cerrar{width:40px;height:40px;border:2px solid var(--vino);border-radius:50%;background:var(--limon);color:var(--chamoy);font-family:var(--serif);font-weight:900;font-size:20px;line-height:1}
+.drawer .cuerpo{flex:1;overflow:auto;padding:22px}
+.item{display:flex;gap:16px;align-items:center;padding:14px;background:var(--limon);border:2px solid var(--vino);border-radius:22px;box-shadow:4px 4px 0 var(--vino)}
+.item img{width:70px;height:90px;object-fit:contain;background:#fff;border:2px solid var(--vino);border-radius:12px}
+.item h3{font-size:19px;color:var(--chamoy)}
+.item .pu{font-size:14px;font-weight:600}
+.item .qty{margin-top:8px}
+.item .qty button{width:34px;height:36px;font-size:20px}
+.item .qty span{min-width:30px;font-size:18px}
+.vacio{text-align:center;padding:48px 10px;font-weight:600}
+.vacio b{display:block;font-family:var(--serif);font-weight:900;font-size:26px;color:var(--chamoy);margin-bottom:8px}
+.cupon{display:flex;gap:8px;margin-top:20px}
+.cupon input{flex:1}
+.cupon button{padding:0 18px;background:var(--vino);color:var(--limon);border:0;border-radius:12px;font-weight:600}
+.msg{font-size:14px;font-weight:600;margin:6px 2px 0;min-height:20px}
+.totales{padding:18px 22px;background:var(--limon);border-top:3px solid var(--vino)}
+.fila{display:flex;justify-content:space-between;font-weight:500;margin:4px 0}
+.fila.total{font-family:var(--serif);font-weight:900;font-size:26px;color:var(--chamoy);margin:10px 0 14px}
+.fila.desc{color:var(--chamoy);font-weight:600}
+
+/* Formularios */
+input,select,textarea{width:100%;padding:12px 14px;background:#fff;color:var(--vino);border:2px solid var(--vino);border-radius:12px;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--limon);border-color:var(--chamoy)}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+.campo{margin-bottom:14px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.error{color:var(--chamoy);font-size:13px;font-weight:600;margin-top:3px}
+input.mal{border-color:var(--chamoy);background:#ffe3e0}
+
+/* Modal checkout */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 16px;background:rgba(77,10,16,.7)}
+.modal.on{display:flex}
+.modal .caja{width:100%;max-width:960px;background:var(--crema);border:3px solid var(--vino);border-radius:28px;box-shadow:8px 8px 0 var(--vino);overflow:hidden}
+.modal .caja>header{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;background:var(--chamoy);color:var(--limon)}
+.modal .caja>header h2{font-size:28px;text-transform:uppercase}
+.pasos-c{display:flex;gap:8px;padding:16px 26px 0;font-size:14px;font-weight:600}
+.pasos-c span{padding:4px 14px;border:2px solid var(--vino);border-radius:40px;opacity:.5}
+.pasos-c span.on{background:var(--limon);opacity:1}
+.checkout{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;padding:22px 26px 28px}
+.checkout h3{font-size:22px;color:var(--chamoy);margin:6px 0 14px}
+.resumen{align-self:start;padding:18px;background:var(--limon);border:2px solid var(--vino);border-radius:22px;box-shadow:5px 5px 0 var(--vino)}
+.resumen .fila{font-size:16px}
+.pagos,.entrega{display:grid;gap:10px;margin-bottom:16px}
+.pagos{grid-template-columns:repeat(3,1fr)}
+.entrega{grid-template-columns:1fr 1fr}
+.pagos label,.entrega label{margin:0;cursor:pointer}
+.pagos input,.entrega input{display:none}
+.pagos span,.entrega span{display:block;padding:12px 6px;text-align:center;background:#fff;border:2px solid var(--vino);border-radius:16px;font-weight:600;font-size:15px}
+.pagos input:checked+span,.entrega input:checked+span{background:var(--limon);border-color:var(--chamoy);box-shadow:0 0 0 3px var(--chamoy)}
+.panel-pago{display:none}
+.panel-pago.on{display:block}
+.demo{padding:12px 14px;margin-bottom:14px;background:#fff;border:2px dashed var(--chamoy);border-radius:14px;font-size:14px;font-weight:500}
+.ok{padding:36px 26px 40px;text-align:center}
+.ok .palomita{display:grid;place-items:center;width:86px;height:104px;margin:0 auto 18px;background:var(--chamoy);color:var(--limon);font-family:var(--serif);font-weight:900;font-size:46px;border-radius:999px 999px 14px 14px;padding-top:14px}
+.ok h2{font-size:clamp(34px,6vw,56px);color:var(--chamoy);text-transform:uppercase;margin-bottom:10px}
+.ticket{max-width:520px;margin:24px auto;padding:22px 26px;text-align:left;background:#fff;border:2px dashed var(--vino);border-radius:16px}
+.ticket .fila{font-size:16px}
+.ticket hr{border:0;border-top:2px dashed var(--vino);margin:12px 0}
+.ok .acc{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ok .tiny{font-size:14px;font-weight:600;margin-top:20px}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,160px);padding:12px 24px;background:var(--vino);color:var(--limon);border-radius:40px;font-weight:600;z-index:90;transition:transform .25s}
+.toast.on{transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .producto,.incluye,.checkout,.suscribe .wrap,footer .cols{grid-template-columns:1fr}
+  .galeria{position:static}
+  .visor img{height:380px}
+  .flecha.izq{left:6px}.flecha.der{right:6px}
+  .grid4,.stats{grid-template-columns:repeat(2,1fr)}
+  .pasos,.rel{grid-template-columns:1fr}
+  nav.menu{display:none}
+  .top .wrap{justify-content:space-between}
+  .qr-caja{flex-direction:column;text-align:center}
+  .fija .n{display:none}
+  .fija .wrap{justify-content:space-between}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .grid4,.stats,.dos,.pagos{grid-template-columns:1fr}
+  .marca{font-size:22px}
+  .packs{grid-template-columns:1fr}
+  .sus-form{flex-direction:column}
+  .precio{font-size:44px}
+}
+@media print{
+  body *{visibility:hidden}
+  #ticket,#ticket *{visibility:visible}
+  #ticket{position:absolute;left:0;top:0;width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio">Dika Chela</a>
+    <nav class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#comprar">Producto</a>
+      <a href="#incluye">Qué incluye</a>
+      <a href="#preparar">Cómo se prepara</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#suscripcion">Contacto</a>
+    </nav>
+    <button class="btn-carrito" id="abrirCarrito" aria-label="Abrir carrito">Carrito <span class="cuenta" id="cuenta">0</span></button>
+  </div>
+</header>
+
+<main id="contenido">
+<div class="wrap" id="inicio">
+  <nav class="crumb" aria-label="Ruta"><a href="#inicio">Inicio</a><span>/</span><a href="#comprar">Kits</a><span>/</span>Kit de michelada Dika Chela</nav>
+
+  <!-- PRODUCTO -->
+  <section class="producto" id="comprar">
+    <div class="galeria">
+      <div class="visor">
+        <span class="contador" id="contador">1 / 3</span>
+        <button class="flecha izq" id="prev" aria-label="Imagen anterior">‹</button>
+        <img id="fotoGrande" src="imagenes/imagen_html_4.jpg" alt="Caja Dika Chela: frente y reverso" onerror="this.style.opacity=.2">
+        <button class="flecha der" id="next" aria-label="Imagen siguiente">›</button>
+      </div>
+      <div class="miniaturas" id="minis">
+        <button class="on" aria-label="Frente y reverso"><img src="imagenes/imagen_html_4.jpg" alt=""></button>
+        <button aria-label="Sobres interiores"><img src="imagenes/imagen_html_2.jpg" alt=""></button>
+        <button aria-label="Etiqueta"><img src="imagenes/imagen_html_5.jpg" alt=""></button>
+      </div>
+    </div>
+
+    <div class="info">
+      <span class="marca-p">Dika Chela Oficial</span>
+      <h1>Kit de michelada Dika Chela 5 en 1</h1>
+      <p class="corta">Escarcha, mix de salsas, chile en polvo, gomitas y banderilla de tamarindo en una sola caja, con porciones exactas para 1 litro.</p>
+
+      <div class="precio-fila">
+        <span class="precio" id="precioUnit">$45.00</span>
+        <span class="antes">$55.00</span>
+        <span class="badge" id="badge">-18%</span>
+      </div>
+      <p class="fiscal">Precio por kit en MXN · IVA incluido</p>
+      <p class="msi">Hasta 3 meses sin intereses con tarjetas participantes</p>
+      <p class="stock">En stock · despacho en 24 hs</p>
+
+      <div class="packs" id="packs">
+        <div class="pack" data-q="1">1 kit<b>$45</b></div>
+        <div class="pack" data-q="3">3 kits<b>$40 c/u</b></div>
+        <div class="pack" data-q="6">6 kits<b>$35 c/u</b></div>
+      </div>
+
+      <div class="compra-fila">
+        <div class="qty" aria-label="Cantidad"><button id="menos" aria-label="Menos">−</button><span id="qtyProd">1</span><button id="mas" aria-label="Más">+</button></div>
+        <button class="btn rojo" id="agregar" style="flex:1;min-width:200px">Agregar al carrito</button>
+      </div>
+
+      <ul class="beneficios">
+        <li><span class="ic">1</span><div><b>Envío gratis desde 6 kits</b>, a todo el país por paquetería.</div></li>
+        <li><span class="ic">2</span><div><b>3 meses sin intereses</b> con tarjetas participantes.</div></li>
+        <li><span class="ic">3</span><div><b>Frescura garantizada:</b> uso preferente de 12 meses y sobres trilaminados que protegen de la humedad.</div></li>
+        <li><span class="ic">4</span><div><b>Cambio sin cargo</b> si tu caja llega dañada, dentro de 10 días.</div></li>
+      </ul>
+      <p class="nota-p">Producto oficial Dika Chela. Precios con IVA incluido. Contenido neto 105 g.</p>
+    </div>
+  </section>
+
+  <!-- DESCRIPCIÓN -->
+  <section class="seccion" id="descripcion">
+    <h2>Descripción</h2>
+    <p class="lead">Dika Chela es el kit de michelada que reúne en una sola caja todo lo necesario para prepararla: escarcha, mix de salsas, chile en polvo, gomitas enchiladas y banderilla de tamarindo, en porciones estandarizadas para un litro. Sin comprar ingredientes por separado, sin desperdicio y en pocos minutos. Compra, prepara y disfruta.</p>
+    <div class="grid4">
+      <div class="tarjeta"><h3>Porción exacta</h3><p>Cada sobre viene dosificado para preparar 1 litro de michelada.</p></div>
+      <div class="tarjeta"><h3>Portátil</h3><p>Caja de 20 × 15 × 10.5 cm que cabe en mochila, guantera o hielera.</p></div>
+      <div class="tarjeta"><h3>Larga vida</h3><p>Sobres trilaminados PET / aluminio / LDPE, a temperatura ambiente.</p></div>
+      <div class="tarjeta"><h3>Para regalar</h3><p>Diseño llamativo con ventana transparente para ver el contenido.</p></div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="seccion" id="incluye">
+    <h2>Qué trae la caja</h2>
+    <p class="lead">Cinco sobres individuales, cada uno con su porción exacta.</p>
+    <div class="incluye">
+      <figure><img src="imagenes/imagen_html_2.jpg" alt="Los cinco sobres del kit con sus gramos" onerror="this.style.display='none'"></figure>
+      <ul class="lista-sobres">
+        <li><span>Banderilla de tamarindo</span><b>25 g</b></li>
+        <li><span>Gomitas enchiladas</span><b>20 g</b></li>
+        <li><span>Chile en polvo</span><b>10 g</b></li>
+        <li><span>Escarcha de michelada</span><b>30 g</b></li>
+        <li><span>Mix de salsas</span><b>10 g</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PREPARACIÓN -->
+  <section class="seccion" id="preparar">
+    <h2>Prepárala en 5 pasos</h2>
+    <p class="lead">Necesitas un vaso, hielo y tu cerveza o bebida fría favorita.</p>
+    <ol class="pasos">
+      <li><div class="n">1</div><h3>Escarcha el vaso</h3><p>Humedece el borde con un poco del mix de salsas y pásalo por la escarcha de michelada.</p></li>
+      <li><div class="n">2</div><h3>Base de sabor</h3><p>Vierte el resto del mix de salsas en el fondo del vaso con hielo al gusto.</p></li>
+      <li><div class="n">3</div><h3>Toque picante</h3><p>Agrega el sobre de chile en polvo para intensificar el sabor.</p></li>
+      <li><div class="n">4</div><h3>Sirve la cerveza</h3><p>Vierte lentamente para integrar todo sin derramar la espuma.</p></li>
+      <li style="grid-column:span 2"><div class="n">5</div><h3>Decora y disfruta</h3><p>Coloca las gomitas enchiladas arriba e inserta la banderilla de tamarindo.</p></li>
+    </ol>
+    <div class="qr-caja">
+      <img src="imagenes/qr.png" alt="Código QR del manual digital" onerror="this.style.display='none'">
+      <div><h3>Manual digital</h3><p>Escanea el código QR de la caja y accede desde tu celular a la guía visual interactiva.</p></div>
+    </div>
+  </section>
+
+  <!-- OPINIONES -->
+  <section class="seccion" id="opiniones">
+    <h2>Lo que dijo la gente</h2>
+    <p class="lead">Resultados de nuestra encuesta de mercado a 24 personas.</p>
+    <div class="stats">
+      <div class="tarjeta stat"><div class="n">92%</div><p>Le agradan los sobres metalizados por su calidad</p><div class="barra"><i style="width:91.7%"></i></div></div>
+      <div class="tarjeta stat"><div class="n">92%</div><p>Quiere un asa para transportar la caja fácilmente</p><div class="barra"><i style="width:91.7%"></i></div></div>
+      <div class="tarjeta stat"><div class="n">83%</div><p>Pagaría un poco más por sobres que protegen de la humedad</p><div class="barra"><i style="width:83.3%"></i></div></div>
+      <div class="tarjeta stat"><div class="n">67%</div><p>Dice que rojo, amarillo y negro llaman la atención de inmediato</p><div class="barra"><i style="width:66.7%"></i></div></div>
+    </div>
+  </section>
+
+  <!-- ETIQUETA -->
+  <section class="seccion">
+    <h2>Información del producto</h2>
+    <p class="lead">Ingredientes, modo de empleo, caducidad y advertencias, tal como van en la caja.</p>
+    <div class="etiqueta"><img src="imagenes/imagen_html_5.jpg" alt="Etiqueta informativa de Dika Chela" onerror="this.style.display='none'"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="seccion" id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿El kit incluye cerveza o alcohol?</summary><p>No. Dika Chela solo trae los sobres con los insumos; tú pones tu cerveza o bebida fría y el vaso.</p></details>
+      <details><summary>¿Para cuántas personas rinde?</summary><p>Cada kit está dosificado para preparar 1 litro de michelada.</p></details>
+      <details><summary>¿Cuánto dura el producto?</summary><p>Uso preferente en aproximadamente 12 meses, guardado en un lugar fresco y seco, lejos de la luz solar directa. Una vez abiertos, los sobres no deben quedar expuestos más de 12 horas.</p></details>
+      <details><summary>¿Hay alérgenos?</summary><p>Contiene cacahuate, gluten (trigo) y soya.</p></details>
+      <details><summary>¿Cómo se envía?</summary><p>Por paquetería (Estafeta) o puedes recoger en un punto de venta local. En esta tienda de proyecto el envío es simulado.</p></details>
+      <details><summary>¿La compra es real?</summary><p>No, es un proyecto escolar de la materia Mezcla de mercadotecnia. No pongas datos reales de tarjeta: no se cobra nada.</p></details>
+    </div>
+  </section>
+</div>
+
+<!-- SUSCRIPCIÓN -->
+<section class="suscribe" id="suscripcion">
+  <div class="wrap">
+    <div><h2>Súmate a la lista</h2><p>Entérate primero de nuevos sabores, promociones y packs de Dika Chela.</p></div>
+    <div>
+      <form class="sus-form" id="susForm" novalidate>
+        <input type="email" id="susCorreo" placeholder="tucorreo@ejemplo.com" aria-label="Correo">
+        <button class="btn" type="submit">Suscribirme</button>
+      </form>
+      <div class="sus-msg" id="susMsg"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Dika Chela</h3><p>Kit de micheladas en sobres. Todo lo necesario en una sola caja, con porciones exactas y diseño para compartir.</p></div>
+      <div><h3>Comprar</h3><p><a href="#comprar">Kit individual</a></p><p><a href="#faq">Preguntas frecuentes</a></p></div>
+          </div>
+    <div class="copy">Mezcla de mercadotecnia · Diego Isaac Vega Santoyo (líder) · Carol Leylany · Braulio Said · Abraham Perez<br>Proyecto escolar sin fines comerciales. Sitio de simulación de compra.</div>
+  </div>
+</footer>
+
+<!-- BARRA FIJA -->
+<div class="fija" id="fija" aria-hidden="true">
+  <div class="wrap">
+    <img src="imagenes/imagen_html_4.jpg" alt="" onerror="this.style.display='none'">
+    <div class="n">Kit de michelada Dika Chela</div>
+    <div class="pr" id="precioFija">$45.00</div>
+    <button class="btn rojo chico" id="agregarFija">Agregar al carrito</button>
+  </div>
+</div>
+
+<!-- DRAWER CARRITO -->
+<div class="velo" id="velo"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito de compras" aria-hidden="true">
+  <header><h2>Tu carrito</h2><button class="cerrar" id="cerrarCarrito" aria-label="Cerrar">✕</button></header>
+  <div class="cuerpo" id="cuerpoCarrito"></div>
+  <div class="totales" id="totalesCarrito"></div>
+</aside>
+
+<!-- MODAL CHECKOUT -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Finalizar compra">
+  <div class="caja">
+    <header><h2 id="modalTitulo">Finalizar compra</h2><button class="cerrar" id="cerrarModal" aria-label="Cerrar">✕</button></header>
+
+    <div id="vistaCheckout">
+      <div class="pasos-c"><span class="on">1 · Datos y pago</span><span>2 · Confirmación</span></div>
+      <form class="checkout" id="form" novalidate>
+        <div>
+          <h3>Tus datos</h3>
+          <div class="dos">
+            <div class="campo"><label for="nombre">Nombre completo</label><input id="nombre" required autocomplete="off"><div class="error"></div></div>
+            <div class="campo"><label for="correo">Correo</label><input id="correo" type="email" required autocomplete="off"><div class="error"></div></div>
+          </div>
+          <div class="campo"><label for="tel">Teléfono (10 dígitos)</label><input id="tel" inputmode="numeric" maxlength="10" required autocomplete="off"><div class="error"></div></div>
+
+          <h3>Entrega</h3>
+          <div class="entrega">
+            <label><input type="radio" name="ent" value="envio" checked><span>Envío a domicilio</span></label>
+            <label><input type="radio" name="ent" value="recoger"><span>Recoger en punto de venta</span></label>
+          </div>
+          <div id="datosEnvio">
+            <div class="campo"><label for="calle">Calle y número</label><input id="calle" autocomplete="off"><div class="error"></div></div>
+            <div class="dos">
+              <div class="campo"><label for="col">Colonia</label><input id="col" autocomplete="off"><div class="error"></div></div>
+              <div class="campo"><label for="cp">Código postal</label><input id="cp" inputmode="numeric" maxlength="5" autocomplete="off"><div class="error"></div></div>
+            </div>
+            <div class="dos">
+              <div class="campo"><label for="ciudad">Ciudad</label><input id="ciudad" value="Morelia" autocomplete="off"><div class="error"></div></div>
+              <div class="campo"><label for="estado">Estado</label><input id="estado" value="Michoacán" autocomplete="off"><div class="error"></div></div>
+            </div>
+          </div>
+
+          <h3>Método de pago</h3>
+          <div class="pagos">
+            <label><input type="radio" name="pago" value="tarjeta" checked><span>Tarjeta</span></label>
+            <label><input type="radio" name="pago" value="oxxo"><span>Efectivo en tienda</span></label>
+            <label><input type="radio" name="pago" value="spei"><span>Transferencia</span></label>
+          </div>
+          <div class="panel-pago on" id="p-tarjeta">
+            <div class="demo">Demostración: escribe cualquier número, por ejemplo <b>4242 4242 4242 4242</b>. No uses datos reales, no se guarda ni se cobra nada.</div>
+            <div class="campo"><label for="tnum">Número de tarjeta</label><input id="tnum" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" autocomplete="off"><div class="error"></div></div>
+            <div class="dos">
+              <div class="campo"><label for="tvence">Vencimiento (MM/AA)</label><input id="tvence" maxlength="5" placeholder="12/30" autocomplete="off"><div class="error"></div></div>
+              <div class="campo"><label for="tcvv">CVV</label><input id="tcvv" inputmode="numeric" maxlength="3" placeholder="123" autocomplete="off"><div class="error"></div></div>
+            </div>
+          </div>
+          <div class="panel-pago" id="p-oxxo"><div class="demo">Al confirmar se generará una referencia de pago <b>de mentiras</b> para que la imprimas o muestres en el proyecto.</div></div>
+          <div class="panel-pago" id="p-spei"><div class="demo">Al confirmar se mostrará una CLABE <b>ficticia</b> con tu número de pedido como concepto.</div></div>
+        </div>
+
+        <div class="resumen" id="resumen"></div>
+      </form>
+    </div>
+
+    <div id="vistaOk" class="ok" style="display:none"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var PRECIO = 45, PRECIO_ANTES = 55, ENVIO = 59, ENVIO_GRATIS_DESDE = 6, CUPON = 'DIKA10';
+  var $ = function(s){return document.querySelector(s)};
+  var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var money = function(n){return '$' + n.toFixed(2) + ' MXN'};
+
+  var state = { qty: 0, cupon: false };
+  var selQty = 1;
+
+  function guardar(){ try{ localStorage.setItem('dika_carrito', JSON.stringify(state)); }catch(e){} }
+  function cargar(){ try{ var s = JSON.parse(localStorage.getItem('dika_carrito')||'null'); if(s && typeof s.qty==='number'){ state = s; } }catch(e){} }
+
+  function unitario(q){ return q>=6 ? 35 : q>=3 ? 40 : 45; }
+  function calc(entrega){
+    var u = unitario(state.qty);
+    var sub = state.qty * u;
+    var base = state.qty * PRECIO;
+    var descVol = base - sub;
+    var descCup = state.cupon ? Math.round(sub*0.10*100)/100 : 0;
+    var envio = (entrega==='recoger' || state.qty===0 || state.qty>=ENVIO_GRATIS_DESDE) ? 0 : ENVIO;
+    return { u:u, base:base, descVol:descVol, descCup:descCup, envio:envio, total: sub - descCup + envio };
+  }
+
+  var tt;
+  function toast(msg){ var t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('on')},2200); }
+
+  /* Carrusel de imágenes */
+  var fotos = [
+    ['imagenes/imagen_html_4.jpg','Caja Dika Chela: frente y reverso'],
+    ['imagenes/imagen_html_2.jpg','Los cinco sobres interiores'],
+    ['imagenes/imagen_html_5.jpg','Etiqueta informativa']
+  ];
+  var idx = 0;
+  function mostrar(i){
+    idx = (i + fotos.length) % fotos.length;
+    var im = $('#fotoGrande'); im.style.opacity = 1; im.src = fotos[idx][0]; im.alt = fotos[idx][1];
+    $('#contador').textContent = (idx+1) + ' / ' + fotos.length;
+    $$('#minis button').forEach(function(b,k){ b.classList.toggle('on', k===idx); });
+  }
+  $('#prev').onclick = function(){ mostrar(idx-1); };
+  $('#next').onclick = function(){ mostrar(idx+1); };
+  $$('#minis button').forEach(function(b,k){ b.onclick = function(){ mostrar(k); }; });
+
+  /* Selector de cantidad */
+  function pintarSel(){
+    $('#qtyProd').textContent = selQty;
+    var u = unitario(selQty);
+    $('#precioUnit').textContent = '$' + u.toFixed(2);
+    $('#precioFija').textContent = '$' + u.toFixed(2);
+    $('#badge').textContent = '-' + Math.round((1 - u/PRECIO_ANTES)*100) + '%';
+    $$('#packs .pack').forEach(function(p){
+      var q = +p.dataset.q;
+      p.classList.toggle('on', (selQty>=6&&q===6)||(selQty>=3&&selQty<6&&q===3)||(selQty<3&&q===1));
+    });
+  }
+  $('#mas').onclick = function(){ if(selQty<99){selQty++; pintarSel();} };
+  $('#menos').onclick = function(){ if(selQty>1){selQty--; pintarSel();} };
+  $$('#packs .pack').forEach(function(p){ p.onclick=function(){ selQty=+p.dataset.q; pintarSel(); }; });
+
+  function agregar(n){
+    state.qty = Math.min(99, state.qty + n);
+    guardar(); render(); toast('Agregaste ' + n + (n===1?' kit':' kits') + ' al carrito');
+    abrirDrawer();
+  }
+  $('#agregar').onclick = function(){ agregar(selQty); };
+  $('#agregarFija').onclick = function(){ agregar(selQty); };
+  $$('[data-pack]').forEach(function(b){ b.onclick = function(){ agregar(+b.dataset.pack); }; });
+
+  /* Barra fija: aparece al pasar el botón principal */
+  var fija = $('#fija');
+  function checkFija(){
+    var r = $('#agregar').getBoundingClientRect();
+    var on = r.bottom < 0;
+    fija.classList.toggle('on', on);
+    fija.setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
+  window.addEventListener('scroll', checkFija, {passive:true});
+  window.addEventListener('resize', checkFija);
+
+  /* Suscripción (simulada) */
+  $('#susForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = $('#susCorreo').value.trim(), m = $('#susMsg');
+    if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ m.textContent = '¡Listo! Te avisaremos de las novedades (simulación).'; $('#susCorreo').value=''; }
+    else { m.textContent = 'Escribe un correo válido.'; }
+  });
+
+  /* Drawer */
+  function abrirDrawer(){ $('#drawer').classList.add('on'); $('#velo').classList.add('on'); $('#drawer').setAttribute('aria-hidden','false'); }
+  function cerrarDrawer(){ $('#drawer').classList.remove('on'); $('#velo').classList.remove('on'); $('#drawer').setAttribute('aria-hidden','true'); }
+  $('#abrirCarrito').onclick = abrirDrawer;
+  $('#cerrarCarrito').onclick = cerrarDrawer;
+  $('#velo').onclick = cerrarDrawer;
+
+  function render(){
+    $('#cuenta').textContent = state.qty;
+    var cu = $('#cuerpoCarrito'), to = $('#totalesCarrito');
+    if(state.qty===0){
+      cu.innerHTML = '<div class="vacio"><b>Tu carrito está vacío</b>Agrega un kit de Dika Chela para empezar.</div>';
+      to.innerHTML = '<a class="btn block" href="#comprar" id="irComprar">Ver el kit</a>';
+      $('#irComprar').onclick = cerrarDrawer;
+      return;
+    }
+    var c = calc('envio');
+    cu.innerHTML =
+      '<div class="item"><img src="imagenes/imagen_html_4.jpg" alt="" onerror="this.style.visibility=\'hidden\'">' +
+      '<div style="flex:1"><h3>Kit Dika Chela</h3><div class="pu">' + money(c.u) + ' c/u · 105 g</div>' +
+      '<div class="qty"><button data-a="m">−</button><span>' + state.qty + '</span><button data-a="p">+</button></div></div>' +
+      '<button class="cerrar" data-a="x" aria-label="Quitar" style="width:34px;height:34px;font-size:16px">✕</button></div>' +
+      '<div class="cupon"><input id="cuponIn" placeholder="Cupón (prueba: ' + CUPON + ')" value="' + (state.cupon?CUPON:'') + '"><button id="cuponBtn">Aplicar</button></div>' +
+      '<div class="msg" id="cuponMsg">' + (state.cupon?'Cupón aplicado: 10% de descuento.':'') + '</div>';
+    to.innerHTML = filasTotales(c) + '<button class="btn rojo block" id="pagar">Ir a pagar</button>';
+    cu.querySelector('[data-a=m]').onclick = function(){ state.qty--; if(state.qty<=0){state.qty=0;state.cupon=false;} guardar(); render(); };
+    cu.querySelector('[data-a=p]').onclick = function(){ if(state.qty<99) state.qty++; guardar(); render(); };
+    cu.querySelector('[data-a=x]').onclick = function(){ state.qty=0; state.cupon=false; guardar(); render(); };
+    $('#cuponBtn').onclick = function(){
+      var v = $('#cuponIn').value.trim().toUpperCase();
+      if(v===CUPON){ state.cupon=true; guardar(); render(); toast('Cupón aplicado'); }
+      else { state.cupon=false; guardar(); render(); $('#cuponMsg').textContent='Ese cupón no existe.'; }
+    };
+    $('#pagar').onclick = abrirCheckout;
+  }
+  function filasTotales(c, ent){
+    var h = '<div class="fila"><span>Subtotal (' + state.qty + (state.qty===1?' kit':' kits') + ')</span><span>' + money(c.base) + '</span></div>';
+    if(c.descVol>0) h += '<div class="fila desc"><span>Descuento por volumen</span><span>−' + money(c.descVol) + '</span></div>';
+    if(c.descCup>0) h += '<div class="fila desc"><span>Cupón ' + CUPON + '</span><span>−' + money(c.descCup) + '</span></div>';
+    h += '<div class="fila"><span>Envío</span><span>' + (c.envio===0 ? (state.qty>=ENVIO_GRATIS_DESDE||ent==='recoger'?'Gratis':'Se calcula al pagar') : money(c.envio)) + '</span></div>';
+    h += '<div class="fila total"><span>Total</span><span>' + money(c.total) + '</span></div>';
+    return h;
+  }
+
+  /* Checkout */
+  function entregaSel(){ return ($('input[name=ent]:checked')||{}).value || 'envio'; }
+  function pagoSel(){ return ($('input[name=pago]:checked')||{}).value || 'tarjeta'; }
+  function resumen(){
+    var ent = entregaSel();
+    var c = calc(ent);
+    $('#resumen').innerHTML = '<h3 style="font-size:20px;margin-bottom:12px;color:var(--chamoy)">Tu pedido</h3>' + filasTotales(c, ent);
+    $('#datosEnvio').style.display = ent==='envio' ? 'block' : 'none';
+  }
+  function abrirCheckout(){
+    if(state.qty===0) return;
+    cerrarDrawer();
+    $('#vistaCheckout').style.display='block'; $('#vistaOk').style.display='none';
+    $('#modalTitulo').textContent='Finalizar compra';
+    resumen();
+    $('#modal').classList.add('on');
+    document.body.style.overflow='hidden';
+  }
+  function cerrarModal(){ $('#modal').classList.remove('on'); document.body.style.overflow=''; }
+  $('#cerrarModal').onclick = cerrarModal;
+  $('#modal').addEventListener('mousedown',function(e){ if(e.target===this) cerrarModal(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ cerrarModal(); cerrarDrawer(); } });
+
+  $$('input[name=ent]').forEach(function(r){ r.onchange = resumen; });
+  $$('input[name=pago]').forEach(function(r){
+    r.onchange = function(){
+      $$('.panel-pago').forEach(function(p){p.classList.remove('on')});
+      $('#p-'+pagoSel()).classList.add('on');
+    };
+  });
+
+  $('#tnum').addEventListener('input',function(){ var v=this.value.replace(/\D/g,'').slice(0,16); this.value=v.replace(/(.{4})/g,'$1 ').trim(); });
+  $('#tvence').addEventListener('input',function(){ var v=this.value.replace(/\D/g,'').slice(0,4); this.value = v.length>2 ? v.slice(0,2)+'/'+v.slice(2) : v; });
+  ['tcvv','tel','cp'].forEach(function(id){ $('#'+id).addEventListener('input',function(){ this.value=this.value.replace(/\D/g,''); }); });
+
+  function marca(id, ok, msg){
+    var el=$('#'+id); el.classList.toggle('mal',!ok);
+    var er=el.parentNode.querySelector('.error'); if(er) er.textContent = ok ? '' : msg;
+    return ok;
+  }
+  function validar(){
+    var ok = true;
+    ok = marca('nombre', $('#nombre').value.trim().split(/\s+/).length>=2, 'Escribe tu nombre y apellido.') && ok;
+    ok = marca('correo', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#correo').value.trim()), 'Escribe un correo válido.') && ok;
+    ok = marca('tel', /^\d{10}$/.test($('#tel').value), 'Deben ser 10 dígitos.') && ok;
+    if(entregaSel()==='envio'){
+      ok = marca('calle', $('#calle').value.trim().length>=4, 'Escribe tu calle y número.') && ok;
+      ok = marca('col', $('#col').value.trim().length>=3, 'Escribe tu colonia.') && ok;
+      ok = marca('cp', /^\d{5}$/.test($('#cp').value), 'Deben ser 5 dígitos.') && ok;
+      ok = marca('ciudad', $('#ciudad').value.trim().length>=3, 'Escribe tu ciudad.') && ok;
+      ok = marca('estado', $('#estado').value.trim().length>=3, 'Escribe tu estado.') && ok;
+    }
+    if(pagoSel()==='tarjeta'){
+      ok = marca('tnum', $('#tnum').value.replace(/\s/g,'').length===16, 'Deben ser 16 dígitos.') && ok;
+      var m = /^(\d{2})\/(\d{2})$/.exec($('#tvence').value);
+      ok = marca('tvence', !!m && +m[1]>=1 && +m[1]<=12, 'Usa el formato MM/AA.') && ok;
+      ok = marca('tcvv', /^\d{3}$/.test($('#tcvv').value), '3 dígitos.') && ok;
+    }
+    return ok;
+  }
+
+  var ultimo = null;
+  $('#form').addEventListener('submit', function(e){ e.preventDefault(); });
+  var btnConfirmar = document.createElement('button');
+  btnConfirmar.type='button'; btnConfirmar.className='btn rojo block'; btnConfirmar.id='confirmar'; btnConfirmar.textContent='Confirmar compra (simulada)';
+  btnConfirmar.style.marginTop='18px';
+  $('#resumen').parentNode.querySelector('div').appendChild(btnConfirmar);
+
+  btnConfirmar.onclick = function(){
+    if(!validar()){ var m=$('#form .mal'); if(m) m.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+    btnConfirmar.disabled = true; btnConfirmar.textContent='Procesando pago…';
+    setTimeout(function(){
+      var e = entregaSel(), p = pagoSel(), c = calc(e);
+      var num = 'DC-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random()*90000)+10000);
+      ultimo = { num:num, qty:state.qty, c:c, ent:e, p:p, nombre:$('#nombre').value.trim(), correo:$('#correo').value.trim(),
+        dir: e==='envio' ? $('#calle').value.trim()+', '+$('#col').value.trim()+', C.P. '+$('#cp').value+', '+$('#ciudad').value.trim()+', '+$('#estado').value.trim() : 'Recoger en punto de venta local',
+        fecha: new Date().toLocaleString('es-MX') };
+      mostrarOk();
+      state.qty=0; state.cupon=false; guardar(); render();
+      btnConfirmar.disabled=false; btnConfirmar.textContent='Confirmar compra (simulada)';
+    }, 1400);
+  };
+
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+  function mostrarOk(){
+    var o = ultimo, extra = '';
+    if(o.p==='oxxo'){
+      var ref = ''; for(var i=0;i<14;i++) ref += Math.floor(Math.random()*10);
+      extra = '<hr><div class="fila"><span>Referencia de pago (ficticia)</span><b>' + ref.replace(/(.{4})/g,'$1 ').trim() + '</b></div><div class="fila"><span>Vigencia</span><span>48 horas</span></div>';
+    } else if(o.p==='spei'){
+      extra = '<hr><div class="fila"><span>CLABE (ficticia)</span><b>0123 4567 8901 234567</b></div><div class="fila"><span>Concepto</span><b>' + o.num + '</b></div>';
+    }
+    var metodo = o.p==='tarjeta' ? 'Tarjeta (demo)' : o.p==='oxxo' ? 'Efectivo en tienda (demo)' : 'Transferencia (demo)';
+    var tiempo = o.ent==='recoger' ? 'Tu pedido estará listo para recoger en 24 horas.' : 'Entrega estimada: 3 a 5 días hábiles por paquetería.';
+    $('#vistaOk').innerHTML =
+      '<div class="palomita">✓</div><h2>¡Gracias por tu compra!</h2>' +
+      '<p style="font-weight:500;font-size:19px;margin:0">Pedido <b>' + o.num + '</b> registrado, ' + esc(o.nombre.split(' ')[0]) + '.</p>' +
+      '<p style="font-weight:500;margin:6px 0 0">' + tiempo + '</p>' +
+      '<div class="ticket" id="ticket"><div style="font-family:var(--serif);font-weight:900;font-size:22px;color:var(--chamoy);text-align:center;margin-bottom:6px">DIKA CHELA</div>' +
+      '<div style="text-align:center;font-size:13px;font-weight:600;margin-bottom:10px">Comprobante de compra simulada · ' + esc(o.fecha) + '</div>' +
+      '<div class="fila"><span>Pedido</span><b>' + o.num + '</b></div>' +
+      '<div class="fila"><span>Cliente</span><span>' + esc(o.nombre) + '</span></div>' +
+      '<div class="fila"><span>Correo</span><span>' + esc(o.correo) + '</span></div>' +
+      '<div class="fila"><span>Entrega</span><span style="text-align:right;max-width:60%">' + esc(o.dir) + '</span></div>' +
+      '<div class="fila"><span>Pago</span><span>' + metodo + '</span></div><hr>' +
+      '<div class="fila"><span>' + o.qty + ' × Kit Dika Chela</span><span>' + money(o.c.base) + '</span></div>' +
+      (o.c.descVol>0?'<div class="fila desc"><span>Descuento por volumen</span><span>−' + money(o.c.descVol) + '</span></div>':'') +
+      (o.c.descCup>0?'<div class="fila desc"><span>Cupón ' + CUPON + '</span><span>−' + money(o.c.descCup) + '</span></div>':'') +
+      '<div class="fila"><span>Envío</span><span>' + (o.c.envio===0?'Gratis':money(o.c.envio)) + '</span></div>' +
+      '<div class="fila total"><span>Total</span><span>' + money(o.c.total) + '</span></div>' + extra + '</div>' +
+      '<div class="acc"><button class="btn" id="imprimir">Imprimir comprobante</button><button class="btn rojo" id="seguir">Seguir comprando</button></div>' +
+      '<p class="tiny">Esto es una simulación escolar: no se realizó ningún cobro ni envío real.</p>';
+    $('#vistaCheckout').style.display='none'; $('#vistaOk').style.display='block';
+    $('#modalTitulo').textContent='Compra completada';
+    $('#imprimir').onclick = function(){ window.print(); };
+    $('#seguir').onclick = function(){ cerrarModal(); window.scrollTo({top:0,behavior:'smooth'}); };
+    $('#modal').scrollTop = 0;
+  }
+
+  cargar(); pintarSel(); render(); checkFija();
+})();
+</script>
+</body>
+</html>
